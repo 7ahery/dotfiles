@@ -1,0 +1,7 @@
+{
+  "monorepo": "psmux/psmux-plugins",
+  "org": "psmux-plugins",
+  "name": "psmux-resurrect",
+  "url": "https://github.com/psmux/psmux-plugins.git",
+  "branch": null
+}

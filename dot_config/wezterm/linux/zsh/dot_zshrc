@@ -1,0 +1,5 @@
+# Put ZDOTDIR back, so your own config and anything started from this shell see
+# your real one, then load your .zshrc and the Graphite prompt integration.
+ZDOTDIR="${GRAPHITE_ZDOTDIR:-$HOME}"
+[ -f "$ZDOTDIR/.zshrc" ] && . "$ZDOTDIR/.zshrc"
+. "${GRAPHITE_ROOT:-$HOME/.config/wezterm}/linux/shell.sh"

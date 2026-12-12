@@ -1,0 +1,40 @@
+
+  Terminal keys            (written by hand: update this when wezterm.lua or tmux.conf changes)
+
+  Alt + arrows                Move between panes
+  Alt + Shift + arrows        Resize panes
+  Ctrl + Shift + J            Jump to a pane by its label
+  Ctrl + Shift + D / E        Split right / below
+  Ctrl + Shift + Z            Zoom / restore pane
+  Ctrl + Shift + W            Close pane with confirmation
+  Ctrl + Shift + T            New tmux window / terminal tab
+  Ctrl + Tab                  Next window / tab
+  Alt + 1..9                  Go to window / tab by number
+  Ctrl + Alt + T              New outer WezTerm tab
+  Ctrl + Shift + C / V        Copy / paste
+  Ctrl + Shift + F            Search scrollback
+  Ctrl + Shift + X            Copy mode (select with the keyboard)
+  Ctrl + Shift + U            Quick select
+  Ctrl + Shift + Up / Down    Jump to the previous / next prompt
+  Ctrl + Shift + G            Copy the last command's output
+  Click a path like a.ts:42   Open it in VS Code at that line
+  Ctrl + Shift + Space        Terminal actions
+  Ctrl + Shift + P            Command palette
+  Ctrl + Shift + O            Open a project as a workspace
+  Ctrl + Shift + S            Switch workspace
+  Ctrl + Shift + Y            Switch theme (saved for this machine only)
+  F11                         Fullscreen
+
+  An amber bell on a tab means a program there rang for you.
+  A blue dot means new output since you last looked.
+
+  tmux: press Ctrl+B, release, then:
+  | / -                       Split right / below
+  q                           Show pane numbers
+  d                           Detach; programs keep running
+  s / w                       Choose a session / window
+  [ / ]                       Copy mode / paste buffer
+  Ctrl+S / Ctrl+R             Save / restore sessions (Windows: psmux-resurrect)
+  I / U / M                   Install / update / remove plugins (Windows: psmux PPM)
+
+  Run claude or codex normally in any directory you choose.

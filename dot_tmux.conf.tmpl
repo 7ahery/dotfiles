@@ -1,0 +1,19 @@
+
+# >>> Graphite Studio
+source-file '{{ .chezmoi.homeDir }}/.config/wezterm/tmux.conf'
+# <<< Graphite Studio
+
+
+{{- if eq .chezmoi.os "windows" }}
+# >>> PPM plugins (psmux on Windows only)
+set -g @plugin 'psmux-plugins/ppm'
+set -g @plugin 'psmux-plugins/psmux-resurrect'
+set -g @resurrect-dir '{{ .chezmoi.homeDir }}/.psmux/resurrect'
+set -g @resurrect-overwrite 'off'
+source-file '{{ .chezmoi.homeDir }}/.psmux/plugins/ppm/plugin.conf'
+# Use reviewed local scripts without changing the system execution policy.
+bind-key C-s run-shell 'pwsh -NoProfile -File {{ .chezmoi.homeDir }}/.psmux/plugins/psmux-resurrect/scripts/save.ps1'
+bind-key C-r run-shell 'pwsh -NoProfile -File {{ .chezmoi.homeDir }}/.psmux/plugins/psmux-resurrect/scripts/restore.ps1'
+run-shell 'pwsh -NoProfile -File {{ .chezmoi.homeDir }}/.psmux/plugins/ppm/ppm.ps1'
+# <<< PPM plugins
+{{- end }}

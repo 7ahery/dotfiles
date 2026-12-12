@@ -1,0 +1,13 @@
+# tmux colors. {{name}} is replaced with that color from palette.lua; WezTerm
+# writes the result to tmux-theme.conf whenever its config loads. Edit this
+# file for layout and palette.lua for colors; never edit tmux-theme.conf.
+set -g status-style 'bg={{rail}},fg={{muted}}'
+set -g status-left '#[fg={{mint}},bold]  ◆ #S  #[default]'
+set -g status-right '#[fg={{blue}}]#{pane_current_command}  #[fg={{amber}}]#{?client_prefix,PREFIX  ,}#[fg={{dim}}]Ctrl+B ?  #[fg={{muted}}]%H:%M  '
+set -g window-status-format '#[fg={{dim}}] #I  #W#{?window_activity_flag, *,} '
+set -g window-status-current-format '#[bg={{mint_tint}},fg={{mint}},bold] #I  #W #{?window_zoomed_flag, +,} #[default]'
+set -g message-style 'bg={{surface}},fg={{fg}}'
+set -g mode-style 'bg={{selection}},fg={{selection_fg}}'
+set -g pane-border-style 'fg={{edge}}'
+set -g pane-active-border-style 'fg={{mint_dim}}'
+set -g pane-border-format ' #{?pane_active,#[fg={{mint}}],#[fg={{dim}}]}#{pane_index} #[fg={{muted}}]#{pane_current_command} '

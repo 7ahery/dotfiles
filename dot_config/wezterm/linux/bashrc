@@ -1,0 +1,4 @@
+# WezTerm starts bash with --rcfile pointing here: load the usual ~/.bashrc, then
+# the Graphite prompt integration.
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+. "${GRAPHITE_ROOT:-$HOME/.config/wezterm}/linux/shell.sh"

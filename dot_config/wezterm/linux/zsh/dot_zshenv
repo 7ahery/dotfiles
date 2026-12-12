@@ -1,0 +1,3 @@
+# WezTerm points ZDOTDIR here so zsh loads the Graphite prompt integration.
+# Load your own .zshenv first, from your real ZDOTDIR.
+[ -f "${GRAPHITE_ZDOTDIR:-$HOME}/.zshenv" ] && . "${GRAPHITE_ZDOTDIR:-$HOME}/.zshenv"
