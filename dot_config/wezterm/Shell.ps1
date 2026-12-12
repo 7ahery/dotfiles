@@ -61,7 +61,7 @@ function global:Get-GraphiteStarshipPrompt([bool]$wasOK,[int]$width){
     Update-GraphiteRequired $location.ProviderPath
     $status=if($wasOK){0}elseif($global:LASTEXITCODE){$global:LASTEXITCODE}else{1}
     $arguments=@('prompt',"--path=$($location.ProviderPath)","--logical-path=$($location.Path)",
-        "--terminal-width=$width","--status=$status","--jobs=$(@(Get-Job -State Running).Count)")
+        "--terminal-width=$($width-1)","--status=$status","--jobs=$(@(Get-Job -State Running).Count)")
     $last=Get-History -Count 1
     if($global:GraphiteCommandRan -and $last){
         $arguments+="--cmd-duration=$([long]($last.EndExecutionTime-$last.StartExecutionTime).TotalMilliseconds)"

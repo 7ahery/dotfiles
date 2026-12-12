@@ -97,7 +97,7 @@ if [ -n "${BASH_VERSION:-}" ]; then
     __graphite_fill "$s"
     if [ -n "$__graphite_starship" ]; then
       __graphite_required
-      local args=(prompt --status="$s" --jobs="$(jobs -p | wc -l)" --terminal-width="${COLUMNS:-80}")
+      local args=(prompt --status="$s" --jobs="$(jobs -p | wc -l)" --terminal-width="$(( ${COLUMNS:-80} - 1 ))")
       if [ -n "${__graphite_started:-}" ]; then
         args+=(--cmd-duration="$(( (${EPOCHREALTIME/[.,]/} - __graphite_started) / 1000 ))")
         __graphite_started=
@@ -129,7 +129,7 @@ elif [ -n "${ZSH_VERSION:-}" ]; then
     __graphite_branch_text="${__graphite_branch_text//\%/%%}"
     if [ -n "$__graphite_starship" ]; then
       __graphite_required
-      local args=(prompt --status="$s" --jobs="${#jobstates}" --terminal-width="$COLUMNS")
+      local args=(prompt --status="$s" --jobs="${#jobstates}" --terminal-width="$(( COLUMNS - 1 ))")
       if [ -n "${__graphite_started:-}" ]; then
         args+=(--cmd-duration="$(( int((EPOCHREALTIME - __graphite_started) * 1000) ))")
         __graphite_started=
