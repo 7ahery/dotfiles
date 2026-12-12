@@ -1,11 +1,12 @@
 # tmux colors. {{name}} is replaced with that color from palette.lua; WezTerm
 # writes the result to tmux-theme.conf whenever its config loads. Edit this
 # file for layout and palette.lua for colors; never edit tmux-theme.conf.
+# The rounded caps and icons are Nerd Font glyphs (bundled with WezTerm).
 set -g status-style 'bg={{rail}},fg={{muted}}'
-set -g status-left '#[fg={{mint}},bold]  ◆ #S  #[default]'
-set -g status-right '#[fg={{blue}}]#{pane_current_command}  #[fg={{amber}}]#{?client_prefix,PREFIX  ,}#[fg={{dim}}]Ctrl+B ?  #[fg={{muted}}]%H:%M  '
-set -g window-status-format '#[fg={{dim}}] #I  #W#{?window_activity_flag, *,} '
-set -g window-status-current-format '#[bg={{mint_tint}},fg={{mint}},bold] #I  #W #{?window_zoomed_flag, +,} #[default]'
+set -g status-left '#[fg={{mint}},bg={{rail}}]#[fg={{rail}},bg={{mint}},bold] #S#[fg={{mint}},bg={{rail}},nobold]  '
+set -g status-right '#{?client_prefix,#[fg={{amber}},bold]PREFIX#[nobold]  ,}#[fg={{blue}}]#{pane_current_command}  #[fg={{dim}}]Ctrl+B ?  #[fg={{surface}},bg={{rail}}]#[fg={{muted}},bg={{surface}}] %a %d %b #[fg={{violet}},bg={{surface}}]#[fg={{rail}},bg={{violet}},bold] %H:%M#[fg={{violet}},bg={{rail}},nobold]'
+set -g window-status-format '#[fg={{dim}}] #I #[fg={{muted}}]#W#{?window_activity_flag, •,} '
+set -g window-status-current-format '#[fg={{blue}},bg={{rail}}]#[fg={{rail}},bg={{blue}},bold]#I #[fg={{fg}},bg={{surface}},nobold] #W#{?window_zoomed_flag, ,}#[fg={{surface}},bg={{rail}}]'
 set -g message-style 'bg={{surface}},fg={{fg}}'
 set -g mode-style 'bg={{selection}},fg={{selection_fg}}'
 set -g pane-border-style 'fg={{edge}}'

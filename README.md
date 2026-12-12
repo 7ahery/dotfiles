@@ -3,6 +3,7 @@
 Managed with [chezmoi](https://www.chezmoi.io). Holds:
 
 - `~/.config/wezterm/`: WezTerm config (Graphite theme, keys, PowerShell prompt, tmux bindings)
+- `~/.config/starship.toml`: the Starship prompt, used by WezTerm on Windows and Linux
 - `~/.tmux.conf`: psmux/tmux config, which loads the WezTerm tmux bindings and plugins
 - `~/.psmux/plugins/`: psmux plugin manager (ppm) and psmux-resurrect
 - `Documents/PowerShell/profile.ps1`: loads the Graphite shell inside tmux/psmux panes
@@ -15,6 +16,8 @@ winget install --id wez.wezterm --exact
 winget install --id Microsoft.PowerShell --exact
 winget install --id Git.Git --exact
 winget install --id marlocarlo.psmux --exact
+winget install --id Starship.Starship --exact
+winget install --id eza-community.eza --exact
 chezmoi init --apply https://github.com/7ahery/<repo>.git
 ```
 

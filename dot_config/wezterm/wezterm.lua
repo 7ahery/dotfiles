@@ -102,7 +102,8 @@ end
 -- Settings tmux.conf cannot share between systems go into the generated theme file.
 -- On Linux, new tmux panes start bash or zsh with the Graphite prompt, just like tabs.
 local function tmux_system_lines()
-  if windows then return "set -g default-shell '"..shell_path.."'\nset -g cursor-blink off\n" end
+  -- psmux draws pane-border-format as raw text, so Windows goes without pane labels.
+  if windows then return "set -g default-shell '"..shell_path.."'\nset -g cursor-blink off\nset -g pane-border-status off\n" end
   local q = function(s) return '"'..s..'"' end
   local command
   if shell_name == 'bash' then

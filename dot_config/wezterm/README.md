@@ -17,6 +17,11 @@ itself whenever the files change.
   output you haven't seen.
 - **Projects as workspaces:** Ctrl+Shift+O opens any folder under `project_roots` as
   its own workspace; Ctrl+Shift+S switches between them.
+- **Starship prompt and eza** when installed (both optional): a two-line prompt with
+  git status, command time and project versions (for PHP, Node and Python also
+  the version the project asks for, from `composer.json`, `package.json`, `.nvmrc`,
+  `pyproject.toml` or `.python-version`); `ls`, `ll` and `lt` with icons.
+  Without them the built-in plain prompt and normal `ls` are used.
 - **tmux / psmux** with matching keys, plus session save/restore and plugins on Windows.
 
 Press **F1** for the full key guide.
@@ -35,6 +40,7 @@ Press **F1** for the full key guide.
 | `linux/shell.sh` | Linux prompt integration (bash and zsh). |
 | `linux/bashrc`, `linux/zsh/` | Load your own `~/.bashrc` / `~/.zshrc`, then `shell.sh`. WezTerm and tmux start bash with `--rcfile linux/bashrc` and zsh with `ZDOTDIR=linux/zsh`. |
 | `tmux.conf`, `tmux-theme.template` | tmux / psmux layout and colors. `tmux-theme.conf` is generated; don't edit it. |
+| (repo root) `dot_config/starship.toml` | The Starship prompt (`~/.config/starship.toml`). Uses ANSI colors, so it follows the WezTerm theme. |
 | (repo root) `.gitattributes` | Keeps shell scripts on LF line endings. bash and zsh fail on CRLF, so don't remove it. |
 
 ## Setting up a machine
@@ -47,6 +53,9 @@ Fedora:
 ```sh
 sudo dnf copr enable wezfurlong/wezterm-nightly && sudo dnf install wezterm
 sudo dnf install chezmoi tmux
+# Optional, for the Starship prompt and eza (not in Fedora's own repos):
+sudo dnf copr enable atim/starship && sudo dnf install starship
+sudo dnf copr enable alternateved/eza && sudo dnf install eza
 chezmoi init --apply <your dotfiles repo>
 ```
 
@@ -54,6 +63,7 @@ Windows (PowerShell):
 
 ```powershell
 winget install wez.wezterm twpayne.chezmoi Microsoft.PowerShell marlocarlo.psmux
+winget install Starship.Starship eza-community.eza   # optional: prompt and ls
 chezmoi init --apply <your dotfiles repo>
 ```
 

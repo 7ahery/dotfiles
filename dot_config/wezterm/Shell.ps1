@@ -28,8 +28,50 @@ function global:Get-GraphiteBranch {
         }
     }catch{}
 }
+# Starship draws the prompt when it is installed (config: ~/.config/starship.toml).
+# The fixed path covers a WezTerm started before Starship was put on PATH.
+$global:GraphiteStarship=@(
+    (Get-Command starship -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    "$env:ProgramFiles\starship\bin\starship.exe"
+) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+if($global:GraphiteStarship){$env:STARSHIP_SHELL='powershell'}
+# The version a project asks for, read from its files in the current folder, goes
+# to Starship through GRAPHITE_*_REQUIRED and shows next to the installed version.
+#   PHP: composer.json require.php   Node: package.json engines.node, .nvmrc, .node-version
+#   Python: pyproject.toml requires-python, .python-version
+function global:Update-GraphiteRequired([string]$dir){
+    $read={param($name) $file=Join-Path $dir $name; if([IO.File]::Exists($file)){[IO.File]::ReadAllText($file)}}
+    $firstLine={param($text) if($text){($text -split '\r?\n' | Where-Object { $_.Trim() } | Select-Object -First 1).Trim()}}
+    $php=$null;$node=$null;$python=$null
+    try{$json=& $read 'composer.json'; if($json){$php=[string]($json | ConvertFrom-Json).require.php}}catch{}
+    try{$json=& $read 'package.json'; if($json){$node=[string]($json | ConvertFrom-Json).engines.node}}catch{}
+    if(-not $node){$node=& $firstLine (& $read '.nvmrc')}
+    if(-not $node){$node=& $firstLine (& $read '.node-version')}
+    $toml=& $read 'pyproject.toml'
+    if($toml -match '(?m)^\s*requires-python\s*=\s*["'']([^"'']+)'){$python=$Matches[1]}
+    if(-not $python){$python=& $firstLine (& $read '.python-version')}
+    # Remove the variable when there is no value: PowerShell 7.5 keeps empty ones.
+    foreach($pair in @(@('PHP',$php),@('NODE',$node),@('PYTHON',$python))){
+        $name="env:GRAPHITE_$($pair[0])_REQUIRED"
+        if($pair[1]){Set-Item $name $pair[1]}else{Remove-Item $name -ErrorAction SilentlyContinue}
+    }
+}
+function global:Get-GraphiteStarshipPrompt([bool]$wasOK,[int]$width){
+    $location=Get-Location
+    Update-GraphiteRequired $location.ProviderPath
+    $status=if($wasOK){0}elseif($global:LASTEXITCODE){$global:LASTEXITCODE}else{1}
+    $arguments=@('prompt',"--path=$($location.ProviderPath)","--logical-path=$($location.Path)",
+        "--terminal-width=$width","--status=$status","--jobs=$(@(Get-Job -State Running).Count)")
+    $last=Get-History -Count 1
+    if($global:GraphiteCommandRan -and $last){
+        $arguments+="--cmd-duration=$([long]($last.EndExecutionTime-$last.StartExecutionTime).TotalMilliseconds)"
+    }
+    try{$lines=& $global:GraphiteStarship @arguments 2>$null}catch{return}
+    if($lines){($lines -join "`n").TrimEnd()}
+}
 function global:prompt {
     $wasOK=$?
+    $exitCode=$global:LASTEXITCODE
     $path=(Get-Location).Path
     $branch=Get-GraphiteBranch
     if($path.StartsWith($HOME,[StringComparison]::OrdinalIgnoreCase)){$path='~'+$path.Substring($HOME.Length)}
@@ -57,10 +99,21 @@ function global:prompt {
     # starts. WezTerm uses them to jump between prompts and to copy a command's output.
     $status=if($wasOK){0}else{1}
     if($global:GraphiteCommandRan){[Console]::Write("`e]133;D;$status`a")}
+    $text=if($global:GraphiteStarship){Get-GraphiteStarshipPrompt $wasOK $width} # reads GraphiteCommandRan
     $global:GraphiteCommandRan=$false
+    if(-not $text){$text="`n  $($k.blue)$path$info`e[0m`n  $tone❯`e[0m"}
     # Direct terminal writes preserve RGB styling even when PowerShell's host strips ANSI.
-    [Console]::Write("`e]133;A`a`n  $($k.blue)$path$info`e[0m`n  $tone❯`e[0m`e]133;B`a")
+    [Console]::Write("`e]133;A`a$text`e]133;B`a")
+    $global:LASTEXITCODE=$exitCode # running starship must not change the last exit code
     ' ' # PowerShell shows its default PS> prompt if this returns an empty string
+}
+# eza for ls when installed: icons, folders first. ls now prints text, not objects,
+# so use Get-ChildItem (gci, dir) when you need to pipe files into PowerShell.
+if(Get-Command eza -CommandType Application -ErrorAction SilentlyContinue){
+    Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
+    function global:ls { eza --icons=auto --group-directories-first @args }
+    function global:ll { eza -l --icons=auto --group-directories-first --git --no-user --no-permissions --time-style=relative @args }
+    function global:lt { eza --tree --level=2 --icons=auto --group-directories-first --git-ignore @args }
 }
 try{
     Import-Module PSReadLine -ErrorAction Stop
