@@ -4,6 +4,23 @@ One config for Windows and Linux, deployed to both machines with
 [chezmoi](https://www.chezmoi.io/) from your dotfiles repo. WezTerm reloads by
 itself whenever the files change.
 
+## What you get
+
+- **Graphite theme** in WezTerm and tmux together. Ctrl+Shift+Y switches theme for
+  this machine only, and a running tmux follows the switch.
+- **Prompt marks:** Ctrl+Shift+Up/Down jump between prompts; Ctrl+Shift+G copies
+  the last command's output.
+- **File links:** a path with a line number in output (`src/app.ts:42`) opens VS Code
+  at that line when clicked.
+- **Attention badges:** an amber bell on a tab when a program there rings (Claude Code
+  waiting, a build finishing), with a desktop notification; a blue dot for new
+  output you haven't seen.
+- **Projects as workspaces:** Ctrl+Shift+O opens any folder under `project_roots` as
+  its own workspace; Ctrl+Shift+S switches between them.
+- **tmux / psmux** with matching keys, plus session save/restore and plugins on Windows.
+
+Press **F1** for the full key guide.
+
 ## Files
 
 | File | What it is |
@@ -12,10 +29,13 @@ itself whenever the files change.
 | `preferences.lua` | Shared defaults, synced to every machine. |
 | `preferences.local.lua` | This machine's overrides. Never synced (ignored by chezmoi and git); created the first time you switch theme or pick "Edit preferences for this machine". |
 | `palette.lua` | The Graphite color scheme. |
-| `keys.txt` | The F1 key guide, shown on both systems. |
+| `keys.txt` | The F1 key guide, shown on both systems. Written by hand: update it when you change a binding. |
+| `Keys.ps1` | Shows `keys.txt` on Windows. Linux opens it in `less`. |
 | `Shell.ps1` | Windows prompt integration (PowerShell 7). |
 | `linux/shell.sh` | Linux prompt integration (bash and zsh). |
+| `linux/bashrc`, `linux/zsh/` | Load your own `~/.bashrc` / `~/.zshrc`, then `shell.sh`. WezTerm and tmux start bash with `--rcfile linux/bashrc` and zsh with `ZDOTDIR=linux/zsh`. |
 | `tmux.conf`, `tmux-theme.template` | tmux / psmux layout and colors. `tmux-theme.conf` is generated; don't edit it. |
+| `.gitattributes` | Keeps shell scripts on LF line endings. bash and zsh fail on CRLF, so don't remove it. |
 
 ## Setting up a machine
 
@@ -30,12 +50,14 @@ sudo dnf install chezmoi tmux
 chezmoi init --apply <your dotfiles repo>
 ```
 
-Windows (PowerShell; also needs PowerShell 7 and psmux):
+Windows (PowerShell):
 
 ```powershell
-winget install wez.wezterm twpayne.chezmoi
+winget install wez.wezterm twpayne.chezmoi Microsoft.PowerShell marlocarlo.psmux
 chezmoi init --apply <your dotfiles repo>
 ```
+
+Open a new terminal after the install so `chezmoi` and `pwsh` are on your PATH.
 
 chezmoi writes `~/.config/wezterm` and `~/.tmux.conf`. On Linux it skips the
 Windows-only pieces (the psmux plugins and the PowerShell profile), and the psmux
