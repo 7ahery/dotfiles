@@ -27,7 +27,7 @@ Press **F1** for the full key guide.
 | --- | --- |
 | `wezterm.lua` | The config. Windows/Linux differences are branches on `windows` near the top. |
 | `preferences.lua` | Shared defaults, synced to every machine. |
-| `preferences.local.lua` | This machine's overrides. Never synced (ignored by chezmoi and git); created the first time you switch theme or pick "Edit preferences for this machine". |
+| `preferences.local.lua` | This machine's overrides. Never synced (ignored by chezmoi); created the first time you switch theme or pick "Edit preferences for this machine". |
 | `palette.lua` | The Graphite color scheme. |
 | `keys.txt` | The F1 key guide, shown on both systems. Written by hand: update it when you change a binding. |
 | `Keys.ps1` | Shows `keys.txt` on Windows. Linux opens it in `less`. |
@@ -35,7 +35,7 @@ Press **F1** for the full key guide.
 | `linux/shell.sh` | Linux prompt integration (bash and zsh). |
 | `linux/bashrc`, `linux/zsh/` | Load your own `~/.bashrc` / `~/.zshrc`, then `shell.sh`. WezTerm and tmux start bash with `--rcfile linux/bashrc` and zsh with `ZDOTDIR=linux/zsh`. |
 | `tmux.conf`, `tmux-theme.template` | tmux / psmux layout and colors. `tmux-theme.conf` is generated; don't edit it. |
-| `.gitattributes` | Keeps shell scripts on LF line endings. bash and zsh fail on CRLF, so don't remove it. |
+| (repo root) `.gitattributes` | Keeps shell scripts on LF line endings. bash and zsh fail on CRLF, so don't remove it. |
 
 ## Setting up a machine
 
