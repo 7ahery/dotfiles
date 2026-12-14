@@ -1,0 +1,16 @@
+[user]
+	name = Michael Tahery
+	email = 62007525+7ahery@users.noreply.github.com
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = input
+{{- $gh := lookPath "gh" }}
+{{- if $gh }}
+{{-   $helper := printf "!'%s' auth git-credential" ($gh | replace "\\" "\\\\") }}
+{{-   range list "https://github.com" "https://gist.github.com" }}
+[credential "{{ . }}"]
+	helper =
+	helper = {{ $helper }}
+{{-   end }}
+{{- end }}
